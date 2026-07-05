@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: erp-postgres
+    environment:
+      POSTGRES_USER: erp_user
+      POSTGRES_PASSWORD: erp_pass
+      POSTGRES_DB: erp_central
+    ports:
+      - "5432:5432"
+    volumes:
+      - erp_pg_data:/var/lib/postgresql/data
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp_user -d erp_central"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: erp-app
+    ports:
+      - "8080:8080"
+    environment:
+      ERP_CENTRAL_URL: jdbc:postgresql://postgres:5432/erp_central
+      ERP_CENTRAL_USERNAME: erp_user
+      CENTRAL_DB_PASSWORD: erp_pass
+      ERP_TENANT_URL_PREFIX: jdbc:postgresql://postgres:5432/
+      ERP_TENANT_USERNAME: erp_user
+      TENANT_DB_PASSWORD: erp_pass
+      JWT_SECRET: change-this-to-a-long-random-secret-at-least-32-chars
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  erp_pg_data:

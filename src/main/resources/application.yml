@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: avenzur-erp
+
+  flyway:
+    enabled: false  # Managed programmatically per tenant
+
+  jpa:
+    hibernate:
+      ddl-auto: none  # Flyway handles all schema management
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+
+server:
+  port: 8080
+
+# --- Multi-tenancy ---
+
+erp:
+  central:
+    url: ${ERP_CENTRAL_URL:jdbc:postgresql://localhost:5432/erp_central}
+    username: ${ERP_CENTRAL_USERNAME:erp_user}
+    password: ${CENTRAL_DB_PASSWORD:erp_pass}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+
+  tenant:
+    url-prefix: ${ERP_TENANT_URL_PREFIX:jdbc:postgresql://localhost:5432/}
+    username: ${ERP_TENANT_USERNAME:erp_user}
+    password: ${TENANT_DB_PASSWORD:erp_pass}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+# --- JWT ---
+
+jwt:
+  secret: ${JWT_SECRET:replace-this-with-a-256-bit-secret-in-production-please}
+  access-token-expiration-ms: 900000       # 15 minutes
+  refresh-token-expiration-ms: 604800000   # 7 days

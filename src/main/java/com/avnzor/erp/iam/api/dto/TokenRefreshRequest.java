@@ -1,0 +1,8 @@
+package com.avnzor.erp.iam.api.dto;
+
+import jakarta.validation.constraints.NotBlank;
+
+public record TokenRefreshRequest(
+        @NotBlank(message = "Refresh token is required")
+        String refreshToken
+) {}

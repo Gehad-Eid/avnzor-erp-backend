@@ -1,4 +1,4 @@
-# Avenzur ERP Backend
+# Avnzor ERP Backend
 
 Multi-tenant pharmacy ERP system built with Java 21, Spring Boot 3.3, Spring Modulith, and PostgreSQL (database-per-tenant).
 
@@ -54,7 +54,7 @@ curl http://localhost:8080/v1/users \
 ## Project Structure
 
 ```
-src/main/java/com/avenzur/erp/
+src/main/java/com/avnzor/erp/
   core/          # Multi-tenancy, tenant management, settings
   iam/           # Users, roles, permissions, JWT auth
   catalog/       # Products, categories (planned)

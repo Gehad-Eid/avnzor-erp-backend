@@ -11,10 +11,10 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.avenzur</groupId>
-    <artifactId>avenzur-erp</artifactId>
+    <groupId>com.avnzor</groupId>
+    <artifactId>avnzor-erp</artifactId>
     <version>0.1.0-SNAPSHOT</version>
-    <name>Avenzur ERP</name>
+    <name>Avnzor ERP</name>
     <description>Multi-tenant pharmacy ERP system</description>
 
     <properties>

@@ -1,6 +1,6 @@
 spring:
   application:
-    name: avenzur-erp
+    name: avnzor-erp
 
   flyway:
     enabled: false  # Managed programmatically per tenant
